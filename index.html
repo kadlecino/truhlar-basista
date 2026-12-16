@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Truhlář Basista – nábytek na míru</title>
+<meta name="description" content="Truhlář Ondřej Basista – kuchyně, vestavěné skříně a nábytek na míru. Zaměření, návrh i montáž. Volejte 725 828 188.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="Truhlář Basista – nábytek na míru">
+<meta property="og:description" content="Kuchyně, vestavěné skříně a nábytek na míru. Volejte 725 828 188.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://kadlecino.github.io/truhlar-basista/foto/hero.jpg">
+<meta name="theme-color" content="#1e2a23">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%231e2a23'/%3E%3Cpath d='M9 24V8h7.5a4.5 4.5 0 0 1 0 9H9m7 0 6 7' fill='none' stroke='%23e6d3ae' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --walnut:#1e2a23;
+  --birch:#e6d3ae;
+  --birch-2:#f3e9d6;
+  --paper:#fbfaf7;
+  --graphite:#34312e;
+  --muted:#6b645c;
+  --pencil:#b8262e;
+  --pencil-lt:#ef6b72;
+  --line:#d9cdb8;
+  --wa:#1f8f4e;
+  --display:"Big Shoulders Display","Arial Narrow",sans-serif;
+  --body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--paper);color:var(--graphite);font:400 1.0625rem/1.6 var(--body);-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--pencil);outline-offset:3px;border-radius:2px}
+.wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+h1,h2,h3{font-family:var(--display);font-weight:800;line-height:.95;margin:0;color:var(--walnut)}
+h2{font-size:clamp(2.4rem,5vw,3.6rem)}
+h3{font-size:1.6rem;font-weight:600}
+p{margin:0 0 1em;max-width:62ch}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;font:600 1.05rem/1 var(--body);text-decoration:none;padding:1rem 1.4rem;border-radius:3px;border:2px solid transparent;cursor:pointer;transition:background-color .15s}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-call{background:var(--pencil);color:#fff}
+.btn-call:hover{background:#9a1d25}
+.btn-ghost{border-color:currentColor;color:var(--birch)}
+.btn-ghost:hover{background:rgba(230,211,174,.12)}
+.btn-wa{background:var(--wa);color:#fff}
+.btn-wa:hover{background:#18763f}
+
+/* top */
+.top{background:var(--walnut);color:var(--birch)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:1.1rem 0}
+.brand{font:800 1.5rem/1 var(--display);text-decoration:none;color:var(--birch)}
+.top nav{display:flex;gap:1.6rem;font-size:.95rem}
+.top nav a{text-decoration:none;opacity:.85}
+.top nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.top .tel{font-weight:600;text-decoration:none;color:#fff}
+
+/* hero */
+.hero{background:var(--walnut);color:var(--birch);padding:3.5rem 0 0}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;padding-bottom:4rem}
+.hero h1{color:var(--birch-2);font-size:clamp(3.4rem,7.6vw,6.6rem);line-height:.86}
+.hero-lead{font-size:1.2rem;margin:1.6rem 0 2rem;max-width:34ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem}
+.facts{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;margin:2rem 0 0;padding:0;list-style:none;font-size:.95rem;color:#cdb993}
+.facts li{display:flex;align-items:center;gap:.45rem}
+.facts li::before{content:"";width:14px;height:8px;border-left:2px solid var(--pencil-lt);border-bottom:2px solid var(--pencil-lt);transform:rotate(-45deg) translateY(-2px)}
+
+/* photo with pencil dimensions */
+.measured{position:relative;margin:2.2rem 2.6rem 0 0}
+.measured img{width:100%;height:auto;aspect-ratio:7/5;object-fit:cover;border-radius:2px}
+.dim-w,.dim-h{position:absolute;color:var(--pencil-lt);font:600 .9rem/1 var(--body)}
+.dim-w{left:0;right:0;top:-1.6rem;height:1px;background:var(--pencil-lt)}
+.dim-w::before,.dim-w::after,.dim-h::before,.dim-h::after{content:"";position:absolute;background:var(--pencil-lt)}
+.dim-w::before,.dim-w::after{top:-6px;width:1.5px;height:13px}
+.dim-w::before{left:0}.dim-w::after{right:0}
+.dim-w span{position:absolute;left:50%;top:-.5rem;transform:translate(-50%,-50%);background:var(--walnut);padding:0 .5rem}
+.dim-h{top:0;bottom:0;right:-1.6rem;width:1px;background:var(--pencil-lt)}
+.dim-h::before,.dim-h::after{left:-6px;height:1.5px;width:13px}
+.dim-h::before{top:0}.dim-h::after{bottom:0}
+.dim-h span{position:absolute;top:50%;left:.1rem;transform:translate(-50%,-50%) rotate(90deg);background:var(--walnut);padding:0 .5rem;white-space:nowrap}
+.draw{animation:grow 1s .3s cubic-bezier(.6,0,.3,1) backwards}
+.dim-w.draw{transform-origin:left}
+.dim-h.draw{transform-origin:top;animation-name:growv;animation-delay:.9s}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes growv{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+
+.ply{height:40px;background:repeating-linear-gradient(180deg,#e6d3ae 0 5px,#d6bd8f 5px 6px,#efe0c2 6px 11px,#c9ad7c 11px 12px);border-top:3px solid #141c17}
+
+section{padding:5.5rem 0}
+.intro{display:grid;grid-template-columns:1fr 1.3fr;gap:3rem;align-items:start}
+.intro p{font-size:1.15rem}
+
+/* cut list */
+.cutlist{margin-top:2.5rem;border-top:2px solid var(--walnut)}
+.cut-head,.row{display:grid;grid-template-columns:2.6rem 140px 1fr 1.3fr;gap:1.5rem}
+.cut-head{padding:.6rem 0;font-size:.85rem;color:var(--muted)}
+.row{align-items:center;padding:1.2rem 0;border-bottom:1px solid var(--line)}
+.row .pos{font:600 1.05rem var(--display);color:var(--pencil)}
+.row img{width:140px;aspect-ratio:7/5;object-fit:cover;border-radius:2px}
+.row h3{font-size:1.9rem}
+.row p{margin:0;color:var(--muted)}
+
+/* configurator */
+.config{background:var(--birch-2)}
+.config-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:3rem;margin-top:2.5rem;align-items:start}
+.sheet{background:#fff;border:1px solid var(--line);border-radius:3px;padding:1rem;position:relative;
+  background-image:linear-gradient(#efe7d8 1px,transparent 1px),linear-gradient(90deg,#efe7d8 1px,transparent 1px);background-size:20px 20px}
+.sheet svg{width:100%;height:auto}
+.sheet-note{position:absolute;left:1rem;bottom:.7rem;font-size:.85rem;font-style:italic;color:var(--muted)}
+.controls{display:grid;gap:1.6rem}
+.ctrl label,.ctrl .lab{display:flex;justify-content:space-between;font-weight:600;margin-bottom:.5rem}
+.ctrl output{font:800 1.5rem/1 var(--display);color:var(--pencil)}
+input[type=range]{width:100%;accent-color:var(--pencil);height:28px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);border:2px solid var(--walnut);border-radius:3px;overflow:hidden}
+.seg button{font:600 .98rem var(--body);padding:.75rem .4rem;border:0;background:transparent;color:var(--walnut);cursor:pointer}
+.seg button+button{border-left:2px solid var(--walnut)}
+.seg button[aria-pressed=true]{background:var(--walnut);color:var(--birch-2)}
+.swatches{display:flex;gap:.7rem;flex-wrap:wrap}
+.sw{display:flex;flex-direction:column;align-items:center;gap:.35rem;font-size:.85rem;background:none;border:0;cursor:pointer;color:var(--graphite);padding:0}
+.sw i{width:58px;height:58px;border-radius:50%;border:3px solid transparent;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15);display:block}
+.sw[aria-pressed=true] i{border-color:var(--pencil)}
+.sw[aria-pressed=true]{font-weight:600}
+.summary{border-top:2px solid var(--walnut);padding-top:1.2rem}
+.summary p{margin:0 0 1rem;font-size:1.1rem}
+.summary .btn{width:100%}
+
+/* gallery */
+.work-head{display:flex;justify-content:space-between;align-items:end;gap:2rem;flex-wrap:wrap}
+.work-head p{color:var(--muted);margin:0;max-width:42ch}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:2.5rem}
+.grid figure{margin:0;position:relative;overflow:hidden;border-radius:2px;background:var(--birch)}
+.grid img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.grid figure:hover img{transform:scale(1.03)}
+.grid figcaption{position:absolute;left:.8rem;bottom:.7rem;background:rgba(30,42,35,.85);color:var(--birch-2);font-size:.85rem;padding:.25rem .6rem;border-radius:2px}
+.g1{grid-column:span 4;height:380px}.g2{grid-column:span 2;height:380px}
+.g3,.g4,.g5{grid-column:span 2;height:240px}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);margin-top:2.8rem}
+.step{border-left:2px solid var(--walnut);padding:0 1.6rem 0 1.2rem}
+.step .n{font:800 3rem/1 var(--display);color:var(--pencil);display:block;margin-bottom:.6rem}
+.step h3{margin-bottom:.5rem}
+.step p{color:var(--muted);font-size:1rem;margin:0}
+
+/* photo band */
+.band{position:relative;min-height:420px;display:flex;align-items:flex-end;color:#fff;background:#141c17 url(foto/dilna.jpg) center/cover}
+.band::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,28,23,.88),rgba(20,28,23,.1) 70%)}
+.band .wrap{position:relative;padding:3rem 0}
+.band p{font:800 clamp(2.2rem,5vw,4rem)/.95 var(--display);color:var(--birch-2);margin:0;max-width:16ch}
+
+/* faq */
+.faq .wrap{display:grid;grid-template-columns:1fr 1.6fr;gap:3rem}
+details{border-bottom:1px solid var(--line);padding:1.2rem 0}
+summary{cursor:pointer;font-weight:600;font-size:1.1rem;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:800 1.6rem/1 var(--display);color:var(--pencil);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:.8rem 0 0;color:var(--muted)}
+
+/* contact */
+.contact{background:var(--walnut);color:var(--birch)}
+.contact h2{color:var(--birch-2)}
+.contact .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center}
+.bignum{display:block;font:800 clamp(3rem,7vw,5.4rem)/1 var(--display);color:#fff;text-decoration:none;margin:1.4rem 0 .4rem}
+.bignum:hover{color:var(--birch)}
+.contact-actions{display:flex;flex-direction:column;gap:.8rem}
+.contact-actions .btn{padding:1.15rem}
+.btn-mail{border-color:var(--birch);color:var(--birch)}
+.btn-mail:hover{background:rgba(230,211,174,.12)}
+
+footer{background:#141c17;color:#a8977c;font-size:.9rem;padding:1.6rem 0}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+footer small{display:block;width:100%;font-size:.8rem;opacity:.75}
+.mbar{display:none}
+
+@media (max-width:900px){
+  .top nav{display:none}
+  .hero .wrap,.intro,.faq .wrap,.contact .wrap,.config-grid{grid-template-columns:1fr}
+  .hero{padding-top:2.2rem}
+  .hero .wrap{gap:2.5rem;padding-bottom:3rem}
+  .cut-head,.row{grid-template-columns:2rem 110px 1fr}
+  .row img{width:110px}
+  .row p{grid-column:3}
+  .cut-head span:last-child{display:none}
+  .steps{grid-template-columns:1fr 1fr;row-gap:2.2rem}
+  .g1{grid-column:span 6;height:300px}
+  .g2,.g3,.g4,.g5{grid-column:span 3;height:200px}
+}
+@media (max-width:600px){
+  section{padding:4rem 0}
+  .top .tel{display:none}
+  .hero-actions .btn{flex:1 1 100%}
+  .measured{margin:1.8rem 2rem 0 0}
+  .cut-head{display:none}
+  .row{grid-template-columns:96px 1fr;gap:.4rem 1rem;align-items:start}
+  .row .pos{display:none}
+  .row img{width:96px;grid-row:span 2}
+  .row h3{font-size:1.5rem}
+  .row p{grid-column:2;font-size:.95rem}
+  .steps{grid-template-columns:1fr}
+  .g1{height:240px}
+  .g2,.g3,.g4,.g5{height:150px}
+  .band{min-height:300px}
+  .sw i{width:50px;height:50px}
+  body{padding-bottom:62px}
+  .mbar{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:10}
+  .mbar a{display:flex;justify-content:center;align-items:center;gap:.5rem;padding:1.05rem;font-weight:600;text-decoration:none;color:#fff}
+  .mbar a:first-child{background:var(--pencil)}
+  .mbar a:last-child{background:var(--wa)}
+  .mbar svg{width:20px;height:20px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#">Truhlář Basista</a>
+    <nav aria-label="Hlavní menu">
+      <a href="#vyrabime">Co vyrábím</a>
+      <a href="#navrh">Navrhněte si skříň</a>
+      <a href="#ukazky">Ukázky</a>
+      <a href="#postup">Jak to probíhá</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <a class="tel" href="tel:+420725828188">725 828 188</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="h1" style="padding-bottom:0">
+  <div class="wrap">
+    <div>
+      <h1 id="h1">Nábytek přesně na&nbsp;váš prostor</h1>
+      <p class="hero-lead">Kuchyně, vestavěné skříně a nábytek na míru. Přijedu, zaměřím, navrhnu, vyrobím a namontuji.</p>
+      <div class="hero-actions">
+        <a class="btn btn-call" href="tel:+420725828188">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+          Zavolat 725 828 188
+        </a>
+        <a class="btn btn-ghost" href="#navrh">Navrhnout si skříň</a>
+      </div>
+      <ul class="facts">
+        <li>Zaměření u vás</li>
+        <li>Návrh a cena předem</li>
+        <li>Výroba i montáž</li>
+      </ul>
+    </div>
+    <div class="measured">
+      <img src="foto/hero.jpg" alt="Truhlář při práci v dílně" width="1400" height="1000" fetchpriority="high">
+      <div class="dim-w draw" aria-hidden="true"><span>na míru</span></div>
+      <div class="dim-h draw" aria-hidden="true"><span>na milimetr</span></div>
+    </div>
+  </div>
+  <div class="ply" role="presentation"></div>
+</section>
+
+<section id="vyrabime">
+  <div class="wrap">
+    <div class="intro">
+      <h2>Co pro vás vyrobím</h2>
+      <p>Každý kus dělám podle vašich rozměrů a přání. Žádné kompromisy kvůli katalogovým velikostem. Nábytek využije každý centimetr a sedne přesně tam, kam patří.</p>
+    </div>
+    <div class="cutlist" role="list">
+      <div class="cut-head" aria-hidden="true"><span>Poz.</span><span></span><span>Výrobek</span><span>Co to znamená pro vás</span></div>
+      <div class="row" role="listitem"><span class="pos">1</span><img src="foto/kuchyne.jpg" alt="" loading="lazy"><h3>Kuchyně na míru</h3><p>Linka přesně do vaší místnosti, včetně rohů, šikmin a míst pro spotřebiče.</p></div>
+      <div class="row" role="listitem"><span class="pos">2</span><img src="foto/skrine.jpg" alt="" loading="lazy"><h3>Vestavěné skříně</h3><p>Od podlahy ke stropu, do výklenku i pod schody. Vnitřek rozvrhneme podle toho, co v ní budete mít.</p></div>
+      <div class="row" role="listitem"><span class="pos">3</span><img src="foto/satna.jpg" alt="" loading="lazy"><h3>Šatny</h3><p>Police, tyče a šuplíky tam, kde je potřebujete. Celá místnost jako jedna velká skříň.</p></div>
+      <div class="row" role="listitem"><span class="pos">4</span><img src="foto/detail.jpg" alt="" loading="lazy"><h3>Nábytek do bytu a domu</h3><p>Postele, komody, police, botníky nebo stoly. Kusy, které v obchodě nenajdete.</p></div>
+      <div class="row" role="listitem"><span class="pos">5</span><img src="foto/brouseni.jpg" alt="" loading="lazy"><h3>Úpravy a opravy</h3><p>Výměna dvířek, nová pracovní deska nebo úprava stávajícího nábytku.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="config" id="navrh" aria-labelledby="navrh-h">
+  <div class="wrap">
+    <div class="intro">
+      <h2 id="navrh-h">Navrhněte si skříň</h2>
+      <p>Nastavte rozměry, typ a materiál. Náčrt mi pak pošlete na WhatsApp a já se vám ozvu s cenou.</p>
+    </div>
+    <div class="config-grid">
+      <div class="sheet">
+        <svg id="sketch" viewBox="0 0 480 400" role="img" aria-label="Náčrt skříně podle zadaných rozměrů"></svg>
+        <span class="sheet-note">Orientační náčrt. Přesně změřím u vás.</span>
+      </div>
+      <div class="controls">
+        <div class="ctrl">
+          <label for="w">Šířka <output id="wo" for="w">120 cm</output></label>
+          <input type="range" id="w" min="40" max="300" step="10" value="120">
+        </div>
+        <div class="ctrl">
+          <label for="h">Výška <output id="ho" for="h">200 cm</output></label>
+          <input type="range" id="h" min="40" max="260" step="10" value="200">
+        </div>
+        <div class="ctrl">
+          <span class="lab" id="typ-l">Typ</span>
+          <div class="seg" role="group" aria-labelledby="typ-l">
+            <button type="button" data-typ="dvířka" aria-pressed="true">Dvířka</button>
+            <button type="button" data-typ="šuplíky" aria-pressed="false">Šuplíky</button>
+            <button type="button" data-typ="police" aria-pressed="false">Police</button>
+          </div>
+        </div>
+        <div class="ctrl">
+          <span class="lab" id="mat-l">Materiál</span>
+          <div class="swatches" role="group" aria-labelledby="mat-l">
+            <button type="button" class="sw" data-mat="dub" data-c="#c9a072" data-g="#a77f52" aria-pressed="true"><i style="background:linear-gradient(100deg,#c9a072,#d8b386 40%,#b98f62 60%,#cfa77a)"></i>Dub</button>
+            <button type="button" class="sw" data-mat="ořech" data-c="#6e4a31" data-g="#523522" aria-pressed="false"><i style="background:linear-gradient(100deg,#6e4a31,#7f5839 40%,#5c3d28 60%,#73502f)"></i>Ořech</button>
+            <button type="button" class="sw" data-mat="bílá matná" data-c="#f2efe9" data-g="#f2efe9" aria-pressed="false"><i style="background:#f2efe9"></i>Bílá</button>
+            <button type="button" class="sw" data-mat="antracit" data-c="#4a4b4d" data-g="#4a4b4d" aria-pressed="false"><i style="background:#4a4b4d"></i>Antracit</button>
+          </div>
+        </div>
+        <div class="summary">
+          <p id="sum">Skříň 120 × 200 cm, dvířka, dub.</p>
+          <a class="btn btn-wa" id="send" href="https://wa.me/420725828188" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3z"/></svg>
+            Poslat návrh na WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ukazky">
+  <div class="wrap">
+    <div class="work-head">
+      <h2>Ukázky práce</h2>
+      <p>Takhle může vypadat i váš nábytek. Fotky dalších zakázek rád pošlu na WhatsApp.</p>
+    </div>
+    <div class="grid">
+      <figure class="g1"><img src="foto/kuchyne.jpg" alt="Kuchyňská linka v dekoru dřeva s ostrůvkem" loading="lazy"><figcaption>Kuchyně</figcaption></figure>
+      <figure class="g2"><img src="foto/satna.jpg" alt="Šatna s policemi a šuplíky" loading="lazy"><figcaption>Šatna</figcaption></figure>
+      <figure class="g3"><img src="foto/skrine.jpg" alt="Vestavěná skříň v ložnici" loading="lazy"><figcaption>Vestavěná skříň</figcaption></figure>
+      <figure class="g4"><img src="foto/suplik.jpg" alt="Výsuvný šuplík s organizérem na nádobí" loading="lazy"><figcaption>Šuplíky</figcaption></figure>
+      <figure class="g5"><img src="foto/detail.jpg" alt="Detail dřevěné komody" loading="lazy"><figcaption>Komoda</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="postup" style="padding-top:0">
+  <div class="wrap">
+    <h2>Jak to probíhá</h2>
+    <div class="steps">
+      <div class="step"><span class="n">1</span><h3>Zavoláte</h3><p>Řeknete mi, co potřebujete. Klidně pošlete fotku místnosti na WhatsApp.</p></div>
+      <div class="step"><span class="n">2</span><h3>Zaměření</h3><p>Přijedu, změřím prostor a probereme materiály a barvy.</p></div>
+      <div class="step"><span class="n">3</span><h3>Návrh a cena</h3><p>Připravím návrh a cenu. Pustím se do práce, až vám obojí sedí.</p></div>
+      <div class="step"><span class="n">4</span><h3>Výroba a montáž</h3><p>Nábytek vyrobím v dílně a namontuji ho u vás doma.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="band" role="img" aria-label="Truhlářská dílna s nářadím na ponku">
+  <div class="wrap"><p>Každý kus začíná tužkou a metrem.</p></div>
+</div>
+
+<section class="faq">
+  <div class="wrap">
+    <h2>Časté otázky</h2>
+    <div>
+      <details><summary>Kolik nábytek na míru stojí?</summary><p>Záleží na rozměrech, materiálu a kování. Po zaměření dostanete přesnou cenu. Nezávazně.</p></details>
+      <details><summary>Jak dlouho výroba trvá?</summary><p>Termín vám řeknu při zaměření podle velikosti zakázky a toho, co mám zrovna v dílně.</p></details>
+      <details><summary>Můžu poslat jen fotku a rozměry?</summary><p>Ano. Pošlete fotku a přibližné rozměry na WhatsApp, nebo si skříň rovnou navrhněte výše.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="kontakt">
+  <div class="wrap">
+    <div>
+      <h2>Domluvme se na zaměření</h2>
+      <a class="bignum" href="tel:+420725828188">725 828 188</a>
+      <p>nebo e-mail <a href="mailto:basista.ondrej@seznam.cz">basista.ondrej@seznam.cz</a></p>
+    </div>
+    <div class="contact-actions">
+      <a class="btn btn-call" href="tel:+420725828188">Zavolat</a>
+      <a class="btn btn-wa" href="https://wa.me/420725828188?text=Dobr%C3%BD%20den%2C%20m%C3%A1m%20z%C3%A1jem%20o%20n%C3%A1bytek%20na%20m%C3%ADru." target="_blank" rel="noopener">Napsat na WhatsApp</a>
+      <a class="btn btn-mail" href="mailto:basista.ondrej@seznam.cz?subject=Popt%C3%A1vka%20n%C3%A1bytku%20na%20m%C3%ADru">Poslat e-mail</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Truhlář Basista · Ondřej Basista</span>
+    <span>725 828 188 · basista.ondrej@seznam.cz</span>
+    <small>Ilustrační fotografie: Unsplash.</small>
+  </div>
+</footer>
+
+<nav class="mbar" aria-label="Rychlý kontakt">
+  <a href="tel:+420725828188"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Zavolat</a>
+  <a href="https://wa.me/420725828188" target="_blank" rel="noopener">WhatsApp</a>
+</nav>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const svg = $('#sketch'), w = $('#w'), h = $('#h');
+  const st = {typ:'dvířka', mat:'dub', c:'#c9a072', g:'#a77f52'};
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (n, a, p = svg) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; };
+
+  function draw() {
+    const W = +w.value, H = +h.value;
+    $('#wo').textContent = W + ' cm'; $('#ho').textContent = H + ' cm';
+    svg.replaceChildren();
+    const s = Math.min(340 / W, 300 / H);
+    const pw = W * s, ph = H * s, x = (440 - pw) / 2, y = 50 + (300 - ph);
+    const dark = st.mat === 'antracit', light = st.mat === 'bílá matná';
+    const stroke = '#1e2a23', hnd = dark ? '#d9d4cc' : '#1e2a23';
+    // podlaha
+    el('line', {x1: 20, x2: 460, y1: y + ph, y2: y + ph, stroke: '#b9a98f', 'stroke-width': 1.5});
+    // korpus
+    el('rect', {x, y, width: pw, height: ph, fill: st.c, stroke, 'stroke-width': 2.5});
+    const cols = Math.max(1, Math.round(W / 55));
+    const cw = pw / cols;
+    if (st.typ === 'police') {
+      for (let i = 1; i < cols; i++) el('line', {x1: x + i * cw, x2: x + i * cw, y1: y, y2: y + ph, stroke, 'stroke-width': 2});
+      const rows = Math.max(1, Math.round(H / 35));
+      for (let j = 1; j < rows; j++) el('line', {x1: x, x2: x + pw, y1: y + j * ph / rows, y2: y + j * ph / rows, stroke, 'stroke-width': 2});
+      el('rect', {x: x + 3, y: y + 3, width: pw - 6, height: ph - 6, fill: 'rgba(0,0,0,.08)'});
+    } else if (st.typ === 'šuplíky') {
+      const rows = Math.min(8, Math.max(1, Math.round(H / 28)));
+      const cc = Math.max(1, Math.round(W / 90)), dw = pw / cc;
+      for (let i = 0; i < cc; i++) for (let j = 0; j < rows; j++) {
+        const rx = x + i * dw + 4, ry = y + j * ph / rows + 4, rw = dw - 8, rh = ph / rows - 8;
+        el('rect', {x: rx, y: ry, width: rw, height: rh, fill: 'none', stroke, 'stroke-width': 1.6});
+        const hw = Math.min(46, rw * .4);
+        el('line', {x1: rx + rw / 2 - hw / 2, x2: rx + rw / 2 + hw / 2, y1: ry + Math.min(14, rh / 2), y2: ry + Math.min(14, rh / 2), stroke: hnd, 'stroke-width': 3, 'stroke-linecap': 'round'});
+      }
+    } else {
+      const top = H > 210 ? ph * (40 / H) : 0; // horní nástavec nad 210 cm
+      for (let i = 0; i < cols; i++) {
+        const dx = x + i * cw + 3, dw = cw - 6;
+        if (top) el('rect', {x: dx, y: y + 3, width: dw, height: top - 6, fill: 'none', stroke, 'stroke-width': 1.6});
+        el('rect', {x: dx, y: y + top + 3, width: dw, height: ph - top - 6, fill: 'none', stroke, 'stroke-width': 1.6});
+        const hx = i % 2 ? dx + 9 : dx + dw - 9, hy = y + top + Math.min(ph - top, 300) * .42;
+        el('line', {x1: hx, x2: hx, y1: hy, y2: hy + Math.min(40, (ph - top) * .25), stroke: hnd, 'stroke-width': 3, 'stroke-linecap': 'round'});
+      }
+    }
+    // léta dřeva
+    if (!dark && !light) for (let k = 1; k < 7; k++) {
+      const gy = y + ph * k / 7;
+      el('path', {d: `M${x + 6} ${gy} q ${pw / 3} ${k % 2 ? -5 : 5} ${pw - 12} 0`, stroke: st.g, 'stroke-width': 1, fill: 'none', opacity: .45});
+    }
+    // kóty tužkou
+    const red = '#b8262e';
+    el('line', {x1: x, x2: x + pw, y1: y - 22, y2: y - 22, stroke: red, 'stroke-width': 1.6});
+    el('line', {x1: x, x2: x, y1: y - 30, y2: y - 14, stroke: red, 'stroke-width': 1.6});
+    el('line', {x1: x + pw, x2: x + pw, y1: y - 30, y2: y - 14, stroke: red, 'stroke-width': 1.6});
+    const tw = el('text', {x: x + pw / 2, y: y - 30, 'text-anchor': 'middle', fill: red, 'font-size': 16, 'font-weight': 600, 'font-family': 'Instrument Sans, sans-serif'}); tw.textContent = W + ' cm';
+    const rx = x + pw + 22;
+    el('line', {x1: rx, x2: rx, y1: y, y2: y + ph, stroke: red, 'stroke-width': 1.6});
+    el('line', {x1: rx - 8, x2: rx + 8, y1: y, y2: y, stroke: red, 'stroke-width': 1.6});
+    el('line', {x1: rx - 8, x2: rx + 8, y1: y + ph, y2: y + ph, stroke: red, 'stroke-width': 1.6});
+    const th = el('text', {x: rx + 12, y: y + ph / 2, fill: red, 'font-size': 16, 'font-weight': 600, 'font-family': 'Instrument Sans, sans-serif', transform: `rotate(90 ${rx + 12} ${y + ph / 2})`, 'text-anchor': 'middle'}); th.textContent = H + ' cm';
+
+    const sum = `Skříň ${W} × ${H} cm, ${st.typ}, ${st.mat}.`;
+    $('#sum').textContent = sum;
+    $('#send').href = 'https://wa.me/420725828188?text=' + encodeURIComponent(`Dobrý den, mám zájem o nábytek na míru. Představa: ${sum} Kdy byste mohl přijet na zaměření?`);
+  }
+
+  w.addEventListener('input', draw); h.addEventListener('input', draw);
+  document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    st.typ = b.dataset.typ; draw();
+  }));
+  document.querySelectorAll('.sw').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.sw').forEach(x => x.setAttribute('aria-pressed', x === b));
+    Object.assign(st, {mat: b.dataset.mat, c: b.dataset.c, g: b.dataset.g}); draw();
+  }));
+  draw();
+})();
+</script>
+</body>
+</html>
